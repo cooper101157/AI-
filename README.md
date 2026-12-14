@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台灣消費者物價指數 (CPI) 深度解析與下期預測｜期末成果發表</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
+
   <!-- Chart.js & Annotation Plugin -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
-  
+
   <!-- Google Fonts: Noto Sans TC & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,7 +60,6 @@
       scroll-behavior: smooth;
     }
 
-    /* 自訂捲軸 */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
@@ -76,7 +75,6 @@
       background: #64748B;
     }
 
-    /* 簡報模式樣式 */
     body.slide-mode {
       overflow: hidden;
       height: 100vh;
@@ -104,7 +102,6 @@
       }
     }
 
-    /* 卡片懸浮與質感陰影 */
     .report-card {
       background: #FFFFFF;
       border: 1px solid #E2E8F0;
@@ -115,7 +112,6 @@
       box-shadow: 0 10px 28px -4px rgba(15, 23, 42, 0.09);
     }
 
-    /* 範圍滑桿美化 */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -136,7 +132,6 @@
       box-shadow: 0 2px 6px rgba(249, 115, 22, 0.45);
     }
 
-    /* 列印與匯出 PDF 友善樣式 */
     @media print {
       body {
         background: #FFFFFF !important;
@@ -165,7 +160,6 @@
   <!-- 頂部固定導覽列與閱讀進度條 -->
   <header id="top-navbar" class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
-      <!-- 品牌與主題識別 -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-coral-500 to-amber-500 flex items-center justify-center font-black text-white shadow-md shrink-0">
           CPI
@@ -176,17 +170,15 @@
         </div>
       </div>
 
-      <!-- 快速章節錨點 / 投影片跳轉 -->
       <nav class="hidden xl:flex items-center gap-1 text-xs font-medium">
-        <button onclick="navigateTo(0)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" data-slide="0">總覽</button>
-        <button onclick="navigateTo(1)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" data-slide="1">1. 即時數據</button>
-        <button onclick="navigateTo(2)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" data-slide="2">2. AI vs 個人觀點</button>
-        <button onclick="navigateTo(3)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" data-slide="3">3. 市場預期落差</button>
-        <button onclick="navigateTo(4)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" data-slide="4">4. 預測模型邏輯</button>
-        <button onclick="navigateTo(5)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition" data-slide="5">5. 12月預測與模擬</button>
+        <button onclick="navigateTo(0)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer" data-slide="0">總覽</button>
+        <button onclick="navigateTo(1)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer" data-slide="1">1. 即時數據</button>
+        <button onclick="navigateTo(2)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer" data-slide="2">2. AI vs 個人觀點</button>
+        <button onclick="navigateTo(3)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer" data-slide="3">3. 市場預期落差</button>
+        <button onclick="navigateTo(4)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer" data-slide="4">4. 預測模型邏輯</button>
+        <button onclick="navigateTo(5)" class="nav-pill px-3 py-1.5 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer" data-slide="5">5. 12月預測與模擬</button>
       </nav>
 
-      <!-- 模式切換與匯出工具 -->
       <div class="flex items-center gap-2 shrink-0">
         <button id="toggle-mode-btn" onclick="togglePresentationMode()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-coral-500 hover:bg-coral-600 text-white text-xs sm:text-sm font-bold shadow-md transition cursor-pointer">
           <i id="mode-icon" class="fa-solid fa-display"></i>
@@ -197,13 +189,12 @@
         </button>
       </div>
     </div>
-    <!-- 閱讀 / 簡報進度條 -->
     <div class="w-full h-1 bg-slate-800">
       <div id="progress-bar" class="h-full bg-gradient-to-r from-coral-500 via-amber-400 to-emerald-500 transition-all duration-300" style="width: 16.6%;"></div>
     </div>
   </header>
 
-  <!-- 簡報模式底部懸浮控制器（僅簡報模式顯示） -->
+  <!-- 簡報模式底部懸浮控制器 -->
   <div id="slide-controls" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-navy-900/95 backdrop-blur-md text-white px-4 py-2.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-4">
     <button onclick="prevSlide()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer">
       <i class="fa-solid fa-chevron-left text-xs"></i> 上一頁
@@ -217,13 +208,12 @@
     </button>
   </div>
 
-  <!-- 提示訊息框（取代 alert） -->
+  <!-- 提示訊息框 -->
   <div id="mode-toast" class="fixed top-20 right-4 z-50 hidden bg-navy-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
     <i class="fa-solid fa-circle-info text-coral-500"></i>
     <span id="toast-text">已切換至簡報投影片模式</span>
   </div>
 
-  <!-- 主要內容容器 -->
   <main id="report-container">
 
     <!-- ========================================== -->
@@ -231,7 +221,6 @@
     <!-- ========================================== -->
     <section id="section-0" class="slide-section active-slide bg-gradient-to-b from-navy-900 via-navy-900 to-slate-900 text-white py-12 sm:py-16 border-b border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 頂部標籤列 -->
         <div class="flex flex-wrap items-center gap-2.5 mb-6">
           <span class="px-3 py-1 rounded-full bg-coral-500/20 border border-coral-500/40 text-coral-400 text-xs font-bold tracking-wide">
             <i class="fa-solid fa-chart-line mr-1"></i> 經濟指標期末專題報告
@@ -240,11 +229,10 @@
             資料基準日：2026年12月8日（主計總處最新發布）
           </span>
           <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
-            涵蓋完整五大簡報架構規範
+            互動圖表與情境模擬版
           </span>
         </div>
 
-        <!-- 主副標題 -->
         <div class="max-w-4xl mb-10">
           <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
             台灣消費者物價指數 <span class="text-transparent bg-clip-text bg-gradient-to-r from-coral-500 to-amber-400">(CPI)</span><br class="hidden sm:inline" />深度解析與下期預測
@@ -254,9 +242,7 @@
           </p>
         </div>
 
-        <!-- 四個核心 KPI 數據卡 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10">
-          <!-- KPI 1 -->
           <div class="bg-slate-800/80 backdrop-blur border border-slate-700/80 rounded-2xl p-5 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-20 h-20 bg-coral-500/10 rounded-bl-full"></div>
             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">11月 CPI 年增率（實際值）</div>
@@ -269,7 +255,6 @@
             <p class="text-xs text-slate-400 mt-2">高於市場預期（2.30%~2.35%），創近期波段新高</p>
           </div>
 
-          <!-- KPI 2 -->
           <div class="bg-slate-800/80 backdrop-blur border border-slate-700/80 rounded-2xl p-5 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-20 h-20 bg-amber-500/10 rounded-bl-full"></div>
             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">11月 核心 CPI 年增率</div>
@@ -282,7 +267,6 @@
             <p class="text-xs text-slate-400 mt-2">反映外食與房租等服務類價格具高度黏著性</p>
           </div>
 
-          <!-- KPI 3 -->
           <div class="bg-slate-800/80 backdrop-blur border border-slate-700/80 rounded-2xl p-5 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-20 h-20 bg-rose-500/10 rounded-bl-full"></div>
             <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">連續突破 2% 通膨警戒線</div>
@@ -295,12 +279,11 @@
             <p class="text-xs text-slate-400 mt-2">前11月平均年增 2.04%，央行12/17升息壓力升溫</p>
           </div>
 
-          <!-- KPI 4 -->
           <div class="bg-gradient-to-br from-emerald-900/60 to-slate-800/90 backdrop-blur border border-emerald-500/40 rounded-2xl p-5 relative overflow-hidden">
             <div class="absolute top-0 right-0 w-20 h-20 bg-emerald-500/15 rounded-bl-full"></div>
             <div class="text-xs font-semibold text-emerald-300 uppercase tracking-wider mb-1">12月 CPI 基準預測值</div>
             <div class="flex items-baseline gap-2.5 my-1">
-              <span class="text-3xl sm:text-4xl font-black text-emerald-400">2.58%</span>
+              <span id="hero-forecast-val" class="text-3xl sm:text-4xl font-black text-emerald-400">2.58%</span>
               <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300">
                 區間 2.55%~2.62%
               </span>
@@ -309,7 +292,6 @@
           </div>
         </div>
 
-        <!-- 簡報邏輯導覽路徑圖（排版連結性） -->
         <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-5">
           <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2">
             <i class="fa-solid fa-diagram-project text-coral-500"></i> 簡報五大核心邏輯鏈（點擊可快速跳轉）
@@ -327,7 +309,7 @@
               <div class="text-xs font-bold text-coral-500 mb-0.5">STEP 03｜歸因拆解</div>
               <div class="text-sm font-bold text-white group-hover:text-coral-400">(3) 市場預期落差解釋</div>
             </button>
-            <button onclick="navigateTo(4)" class="text-left p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-coral-500 transition group cursor-pointer">
+            <button onclick="navigateTo(4)" class="text-left p-3 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500 transition group cursor-pointer">
               <div class="text-xs font-bold text-emerald-400 mb-0.5">STEP 04｜方法論建立</div>
               <div class="text-sm font-bold text-white group-hover:text-emerald-300">(4) 預測模型推理過程</div>
             </button>
@@ -345,7 +327,6 @@
     <!-- ========================================== -->
     <section id="section-1" class="slide-section py-12 sm:py-16 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 區塊標頭 -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold mb-2">
@@ -360,7 +341,6 @@
           </div>
         </div>
 
-        <!-- 核心結論摘要卡片 (Key Takeaway) -->
         <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 mb-8 border-l-4 border-coral-500 shadow-md flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div class="w-11 h-11 rounded-xl bg-coral-500/20 text-coral-400 flex items-center justify-center text-xl shrink-0">
             <i class="fa-solid fa-bolt"></i>
@@ -373,7 +353,6 @@
           </div>
         </div>
 
-        <!-- 雙圖表視覺化網格 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <!-- 圖表 1：趨勢折線圖 (7欄) -->
           <div class="lg:col-span-7 report-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
@@ -381,11 +360,12 @@
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-base sm:text-lg font-bold text-navy-900">圖表 1｜2026年5月–11月 CPI 與核心 CPI 走勢</h3>
-                  <p class="text-xs text-slate-500">紅線為央行 2% 通膨警戒線，可見連續 7 個月超標且 11 月再度走揚</p>
+                  <p class="text-xs text-slate-500">紅線為央行 2% 通膨警戒線，可切換顯示月度變化幅度</p>
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-coral-50 text-coral-600 text-xs font-bold border border-coral-200">
-                  11月達 2.53%
-                </span>
+                <div class="flex items-center gap-1.5">
+                  <button id="btn-show-yoy" onclick="switchTrendMode('yoy')" class="px-2.5 py-1 rounded-lg bg-coral-500 text-white text-xs font-bold cursor-pointer">年增率 %</button>
+                  <button id="btn-show-mom" onclick="switchTrendMode('mom')" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold cursor-pointer">較上月變動</button>
+                </div>
               </div>
               <div class="relative w-full h-72 sm:h-80">
                 <canvas id="chartTrend"></canvas>
@@ -413,7 +393,11 @@
               <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <div>
                   <h3 class="text-base sm:text-lg font-bold text-navy-900">圖表 2｜11月關鍵分類與上游物價漲幅</h3>
-                  <p class="text-xs text-slate-500">七大類重點項目與上游 PPI / 進口物價壓力對比（年增率 %）</p>
+                  <p class="text-xs text-slate-500">可切換檢視「消費類別」或「上游傳導指標」（年增率 %）</p>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button id="btn-cat-consumer" onclick="switchCategoryMode('consumer')" class="px-2 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold cursor-pointer">消費類</button>
+                  <button id="btn-cat-upstream" onclick="switchCategoryMode('upstream')" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold cursor-pointer">上游指標</button>
                 </div>
               </div>
               <div class="relative w-full h-72 sm:h-80">
@@ -434,7 +418,6 @@
     <!-- ========================================== -->
     <section id="section-2" class="slide-section py-12 sm:py-16 bg-slate-100/70 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 區塊標頭 -->
         <div class="mb-6">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold mb-2">
             <span>模組一（續）</span>
@@ -444,7 +427,6 @@
           <h2 class="text-2xl sm:text-3xl font-black text-navy-900">雙重視角解讀：總經數據分析 vs 庶民生活體感</h2>
         </div>
 
-        <!-- 核心結論摘要卡片 -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 mb-8 border border-slate-200 border-l-4 border-l-navy-900 shadow-sm">
           <div class="text-xs font-bold text-navy-800 uppercase tracking-wider mb-1">Key Takeaway｜核心對比結論</div>
           <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
@@ -452,9 +434,7 @@
           </p>
         </div>
 
-        <!-- 左右雙欄對比卡片 -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-          
           <!-- 項目 (1) AI 的看法 -->
           <div class="report-card rounded-2xl overflow-hidden flex flex-col">
             <div class="bg-navy-900 text-white px-6 py-4 flex items-center justify-between">
@@ -546,13 +526,12 @@
                   <span class="w-6 h-6 rounded-full bg-coral-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
                   <div>
                     <strong class="text-navy-900">AI 熱潮意外讓 3C 產品變貴：</strong>
-                    過去電子產品常是壓低 CPI 的功臣，但今年 AI 伺服器排擠產能，帶動<strong>記憶體與電腦設備價格上漲</strong>（教養娛樂類 +3.22%），連學生買筆電或升級硬體都更有壓力。
+                    過去電子產品常是壓低 CPI 的功臣，但今年 AI 伺服器排擠產能，帶動<strong>記憶體與電腦設備價格上漲</strong>（教養娛樂類 +3.22%），連買筆電或升級硬體都更有壓力。
                   </div>
                 </li>
               </ul>
             </div>
           </div>
-
         </div>
       </div>
     </section>
@@ -562,7 +541,6 @@
     <!-- ========================================== -->
     <section id="section-3" class="slide-section py-12 sm:py-16 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 區塊標頭 -->
         <div class="mb-6">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold mb-2">
             <span>模組一（完）</span>
@@ -572,7 +550,6 @@
           <h2 class="text-2xl sm:text-3xl font-black text-navy-900">市場預期落差分析：為何 11 月通膨高於預期？</h2>
         </div>
 
-        <!-- 核心結論摘要卡片 -->
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div class="flex items-start gap-4">
             <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-xl shrink-0">
@@ -588,7 +565,6 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- 左側：圖表 3 預期落差對比圖 (5欄) -->
           <div class="lg:col-span-5 report-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
             <div>
               <h3 class="text-base sm:text-lg font-bold text-navy-900 mb-1">圖表 3｜市場預期 vs 實際公布落差</h3>
@@ -602,9 +578,7 @@
             </div>
           </div>
 
-          <!-- 右側：落差三大主因拆解卡片 (7欄) -->
           <div class="lg:col-span-7 flex flex-col justify-between gap-4">
-            <!-- 原因 1 -->
             <div class="report-card rounded-2xl p-5 border-l-4 border-l-coral-500">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-black uppercase tracking-wider text-coral-600 bg-coral-50 px-2.5 py-1 rounded-md">主因一｜交通服務大漲</span>
@@ -616,7 +590,6 @@
               </p>
             </div>
 
-            <!-- 原因 2 -->
             <div class="report-card rounded-2xl p-5 border-l-4 border-l-amber-500">
               <div class="flex items-center justify-between mb-2">
                 <span class="text-xs font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2.5 py-1 rounded-md">主因二｜年底調價潮啟動</span>
@@ -628,15 +601,14 @@
               </p>
             </div>
 
-            <!-- 原因 3 -->
-            <div class="report-card rounded-2xl p-5 border-l-4 border-l-navy-800">
+            <div class="report-card rounded-2xl p-5 border-l-4 border-l-navy-900">
               <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-black uppercase tracking-wider text-navy-800 bg-slate-100 px-2.5 py-1 rounded-md">主因三｜匯率貶值與科技通膨</span>
-                <span class="text-sm font-black text-navy-800">台幣貶破 32.9 元</span>
+                <span class="text-xs font-black uppercase tracking-wider text-navy-900 bg-slate-100 px-2.5 py-1 rounded-md">主因三｜科技零組件與匯率傳導</span>
+                <span class="text-sm font-black text-navy-900">教養娛樂類 +3.22%</span>
               </div>
-              <h4 class="text-base font-bold text-navy-900 mb-1">台幣 11 月貶值逾 2% ＋ AI 帶動記憶體與電腦設備漲價</h4>
+              <h4 class="text-base font-bold text-navy-900 mb-1">AI 排擠效應推升記憶體與電腦價格，台幣走貶放大成本</h4>
               <p class="text-sm text-slate-600 leading-relaxed">
-                新台幣匯率 11 月單月貶值逾 2%（貶破 32.9 元大關），推升進口商品報價；同時全球 AI 算力需求排擠產能，導致<strong>記憶體與個人電腦設備價格罕見走揚</strong>，推升教養娛樂類年增 3.22%。
+                AI 伺服器需求帶動上游記憶體與零組件報價走高，推升電腦與影音設備價格；同時新台幣匯率走弱使進口成本墊高，形成<strong>「非能源類」價格全面上行</strong>的意外力道。
               </p>
             </div>
           </div>
@@ -645,756 +617,648 @@
     </section>
 
     <!-- ========================================== -->
-    <!-- SLIDE 4: 項目 (4) 預測方式與邏輯推理過程       -->
+    <!-- SLIDE 4: 項目 (4) 預測模型推理過程與邏輯     -->
     <!-- ========================================== -->
     <section id="section-4" class="slide-section py-12 sm:py-16 bg-slate-100/70 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 區塊標頭 -->
         <div class="mb-6">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold mb-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold mb-2">
             <span>模組二</span>
-            <span class="text-emerald-200">|</span>
-            <span class="text-emerald-100">簡報規範項目 (4)｜預測下期經濟指標數值</span>
+            <span class="text-slate-400">|</span>
+            <span class="text-emerald-400">簡報規範項目 (4)</span>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-navy-900">預測方法論：時間序列慣性＋基本面領先指標修正法</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-900">預測模型推理過程與多因子加權邏輯</h2>
         </div>
 
-        <!-- 核心結論摘要卡片 -->
-        <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 mb-8 border-l-4 border-emerald-500 shadow-md">
-          <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">Key Takeaway｜為何採用此混合模型？</div>
+        <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 mb-8 border-l-4 border-emerald-500">
+          <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">Key Takeaway｜模型核心架構</div>
           <p class="text-sm sm:text-base text-slate-100 leading-relaxed">
-            單純看歷史平均（時間序列）會低估突發的成本轉嫁；單看原物料又容易過度反應。因此本報告採用<strong>「ARIMA 趨勢延伸 ＋ 結構因子加權修正法」</strong>，先抓出物價黏著的「基本盤」，再用上游 PPI、匯率與季節性旺季進行「微調校準」。
+            本報告採用<strong>「時間序列慣性（AR 動能）＋ 結構性成本傳導（外食／機票／匯率）＋ 季節性旺季因子」</strong>三層混合推理模型，以 11 月實際值 <strong>2.53%</strong> 為起點，評估 12 月各驅動因子對年增率的邊際貢獻。
           </p>
         </div>
 
-        <!-- 三步驟視覺化推理流程圖 -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
-          
-          <!-- Step 1 -->
-          <div class="report-card rounded-2xl p-6 relative flex flex-col justify-between border-t-4 border-t-navy-900">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-black">STEP 01</span>
-                <span class="text-xs font-bold text-slate-400">權重佔比：50%</span>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-navy-900 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-wave-square"></i>
-              </div>
-              <h3 class="text-lg font-black text-navy-900 mb-2">捕捉價格黏著慣性（時間序列基準線）</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                物價具有高度「向下僵固性」（漲上去就很難跌回來）。我們以近 3 個月 CPI 動能（9月~11月）與 11 月核心 CPI（2.31%）作為慣性錨點，建立 12 月的基礎水位。
-              </p>
-            </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
-              <span class="font-bold text-navy-900 block mb-0.5">邏輯推理輸出：</span>
-              <span class="text-slate-600">外食與房租慣性強，使 12 月 CPI 基準底線穩固在 <strong class="text-navy-900">2.48% ~ 2.52%</strong>。</span>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <div class="report-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 font-black flex items-center justify-center mb-4">01</div>
+            <h3 class="text-base font-bold text-navy-900 mb-2">時間序列動能與基期校準</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              CPI 連續 7 個月站穩 2% 以上且 11 月加速至 2.53%，顯示短期物價動能向上；模型比對去年 12 月基期水準，評估自然基期對 12 月年增率的拉抬或壓抑幅度。
+            </p>
           </div>
 
-          <!-- Step 2 -->
-          <div class="report-card rounded-2xl p-6 relative flex flex-col justify-between border-t-4 border-t-coral-500">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 rounded-full bg-coral-500 text-white text-xs font-black">STEP 02</span>
-                <span class="text-xs font-bold text-coral-500">權重佔比：30%</span>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-coral-50 text-coral-600 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-industry"></i>
-              </div>
-              <h3 class="text-lg font-black text-navy-900 mb-2">納入領先指標傳導（上游成本與匯率）</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                生產者物價（PPI）與進口物價通常領先 CPI 約 1 至 2 個月反映。我們將 11 月 PPI（+20.14%）、進口物價（+31.42%）與台幣匯率（32.9~33元）納入傳導係數計算。
-              </p>
-            </div>
-            <div class="p-3 rounded-xl bg-coral-50/70 border border-coral-100 text-xs">
-              <span class="font-bold text-coral-800 block mb-0.5">邏輯推理輸出：</span>
-              <span class="text-slate-700">上游成本與匯率貶值遞延反映，對 12 月 CPI 產生約 <strong class="text-coral-600">+0.06% ~ +0.08%</strong> 推升力道。</span>
-            </div>
+          <div class="report-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-coral-100 text-coral-600 font-black flex items-center justify-center mb-4">02</div>
+            <h3 class="text-base font-bold text-navy-900 mb-2">上游成本與匯率傳導權重</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              納入 PPI（+20.14%）、進口物價（+31.42%）與台幣匯率變化，設定「外食／服務類黏著度」與「進口成本傳導」權重，捕捉落後 1 至 2 個月才反映在終端零售的價格調整。
+            </p>
           </div>
 
-          <!-- Step 3 -->
-          <div class="report-card rounded-2xl p-6 relative flex flex-col justify-between border-t-4 border-t-emerald-500">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-black">STEP 03</span>
-                <span class="text-xs font-bold text-emerald-600">權重佔比：20%</span>
-              </div>
-              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl mb-4">
-                <i class="fa-solid fa-calendar-check"></i>
-              </div>
-              <h3 class="text-lg font-black text-navy-900 mb-2">疊加季節性與政策因子（年底旺季與油價）</h3>
-              <p class="text-sm text-slate-600 leading-relaxed mb-4">
-                針對 12 月特有的季節變數進行正負向加減碼：正向為「耶誕跨年聚餐、旅遊旺季與商家年底調價潮」；負向緩衝為「11月國際油價回落帶來的油料費降幅」。
-              </p>
-            </div>
-            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 text-xs">
-              <span class="font-bold text-emerald-800 block mb-0.5">邏輯推理輸出：</span>
-              <span class="text-slate-700">旺季漲價略大於油價回落緩衝，淨加碼約 <strong class="text-emerald-700">+0.02%</strong>，最終收斂於 <strong class="text-emerald-700">2.58%</strong>。</span>
-            </div>
+          <div class="report-card rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 font-black flex items-center justify-center mb-4">03</div>
+            <h3 class="text-base font-bold text-navy-900 mb-2">年底季節性與政策變數</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              12 月適逢聖誕、跨年聚餐與旅遊旺季，娛樂與交通需求升溫；同時納入能源價格走勢與 12/17 央行利率決策預期，作為上下界情境模擬的調整參數。
+            </p>
           </div>
-
         </div>
 
-        <!-- 簡化公式視覺條 -->
-        <div class="mt-8 bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-bold text-navy-900 shadow-sm">
-          <span class="px-3 py-1.5 rounded-lg bg-slate-100">12月 CPI 預測值 (2.58%)</span>
-          <span class="text-slate-400">=</span>
-          <span class="px-3 py-1.5 rounded-lg bg-navy-900 text-white">時間序列慣性基準 (2.50%)</span>
-          <span class="text-coral-500">+</span>
-          <span class="px-3 py-1.5 rounded-lg bg-coral-100 text-coral-800">上游成本與匯率遞延 (+0.06%)</span>
-          <span class="text-emerald-600">+</span>
-          <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800">年底旺季與油價淨效應 (+0.02%)</span>
+        <div class="report-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-navy-900">圖表 4｜12月 CPI 預測邊際貢獻拆解（相較 11 月 2.53%）</h3>
+              <p class="text-xs text-slate-500">基準情境下各分項對 12 月年增率的推升（正值）或舒緩（負值）方向</p>
+            </div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              基準推演：+0.05 個百分點 → 2.58%
+            </span>
+          </div>
+          <div class="relative w-full h-64">
+            <canvas id="chartDrivers"></canvas>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================== -->
-    <!-- SLIDE 5: 項目 (5) 12月預測數值、依據與互動模擬 -->
+    <!-- SLIDE 5: 項目 (5) 12月預測值、區間與互動模擬  -->
     <!-- ========================================== -->
     <section id="section-5" class="slide-section py-12 sm:py-16">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- 區塊標頭 -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-          <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-700 text-white text-xs font-bold mb-2">
-              <span>模組二（完）</span>
-              <span class="text-emerald-200">|</span>
-              <span class="text-emerald-100">簡報規範項目 (5)</span>
+        <div class="mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 text-white text-xs font-bold mb-2">
+            <span>模組二（完）</span>
+            <span class="text-slate-400">|</span>
+            <span class="text-emerald-400">簡報規範項目 (5)</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-navy-900">2026年12月 CPI 預測結果與互動情境模擬</h2>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-bullseye"></i>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-navy-900">2026年12月 CPI 數值預測與數據實證依據</h2>
-          </div>
-          <div class="text-xs sm:text-sm text-slate-500 font-medium">
-            預計公布時間：2027年1月上旬（主計總處）
-          </div>
-        </div>
-
-        <!-- 核心預測結論卡片 -->
-        <div class="bg-gradient-to-r from-navy-900 to-slate-800 text-white rounded-2xl p-6 mb-8 border border-slate-700 shadow-lg grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div class="lg:col-span-8">
-            <div class="text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">Key Takeaway｜下期（2026年12月）預測結論</div>
-            <h3 class="text-xl sm:text-2xl font-black mb-2">
-              預估 12 月台灣 CPI 年增率將微幅墊高至 <span class="text-emerald-400 underline decoration-coral-500 underline-offset-4">2.58%</span>（合理區間 2.55% ～ 2.62%）
-            </h3>
-            <p class="text-sm text-slate-300 leading-relaxed">
-              延續 11 月（2.53%）的走升動能，主計總處亦評估 12 月外食費漲幅恐高於 11 月；但受惠於 11 月國際油價回落抵銷部分漲勢，整體呈現<strong>「緩步墊高、溫和偏熱」</strong>格局，尚不致失控暴衝。
-            </p>
-          </div>
-          <div class="lg:col-span-4 bg-slate-900/80 border border-slate-700 rounded-xl p-4 text-center">
-            <div class="text-xs text-slate-400 mb-1">點預測基準值（Point Forecast）</div>
-            <div id="hero-forecast-display" class="text-4xl sm:text-5xl font-black text-emerald-400 my-1">2.58%</div>
-            <div id="hero-range-display" class="text-xs font-semibold text-slate-300">預測區間：2.55% ~ 2.62%</div>
+            <div>
+              <div class="text-xs font-bold text-emerald-800 uppercase tracking-wider mb-1">Key Takeaway｜12月預測核心結論</div>
+              <p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+                綜合模型推估，2026年12月台灣 CPI 年增率基準預測為 <strong class="text-emerald-700 text-lg">2.58%</strong>，合理預測區間為 <strong class="text-navy-900">2.55% ～ 2.62%</strong>（較11月微幅上升約 0.05 個百分點）。若年底外食與機票漲幅超出預期，上緣可能觸及 <strong>2.75%</strong>；若油價與蔬果供給明顯轉佳，則可望回落至 <strong>2.40%</strong> 附近。
+              </p>
+            </div>
           </div>
         </div>
 
-        <!-- 圖表 4 + 互動情境模擬器 + 三大數據支撐理由 -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          
-          <!-- 左側：圖表 4 預測走勢與區間圖 + 互動敏感度小工具 (6欄) -->
-          <div class="lg:col-span-6 space-y-6">
-            <!-- 圖表 4 -->
-            <div class="report-card rounded-2xl p-5 sm:p-6">
-              <div class="flex items-center justify-between mb-3">
+          <!-- 左側：互動情境模擬器 (5欄) -->
+          <div class="lg:col-span-5 report-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="text-base sm:text-lg font-bold text-navy-900">
+                  <i class="fa-solid fa-sliders text-coral-500 mr-1.5"></i> 12月 CPI 互動模擬器
+                </h3>
+                <button onclick="resetSimulation()" class="text-xs font-bold text-slate-500 hover:text-navy-900 underline cursor-pointer">重設基準</button>
+              </div>
+              <p class="text-xs text-slate-500 mb-4">點擊預設情境或拖曳滑桿，即時檢視 12 月預測年增率變化：</p>
+
+              <!-- 預設情境按鈕 -->
+              <div class="grid grid-cols-3 gap-2 mb-5">
+                <button onclick="applyScenario('low')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 text-xs font-bold text-slate-700 hover:text-emerald-800 transition cursor-pointer">
+                  偏低情境<br><span class="text-[11px] font-normal text-slate-500">油價／蔬果降</span>
+                </button>
+                <button onclick="applyScenario('base')" class="px-2.5 py-2 rounded-xl bg-emerald-50 border border-emerald-400 text-xs font-bold text-emerald-800 transition cursor-pointer">
+                  基準情境<br><span class="text-[11px] font-normal text-emerald-700">模型預設 (2.58%)</span>
+                </button>
+                <button onclick="applyScenario('high')" class="px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-coral-50 border border-slate-200 hover:border-coral-400 text-xs font-bold text-slate-700 hover:text-coral-700 transition cursor-pointer">
+                  偏高情境<br><span class="text-[11px] font-normal text-slate-500">旺季／成本續升</span>
+                </button>
+              </div>
+
+              <!-- 滑桿控制項 -->
+              <div class="space-y-4">
                 <div>
-                  <h3 class="text-base sm:text-lg font-bold text-navy-900">圖表 4｜2026年12月 CPI 預測區間推演</h3>
-                  <p class="text-xs text-slate-500">結合歷史實際值（8~11月）與12月樂觀／基準／悲觀情境</p>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-700">外食與服務類黏著衝擊</span>
+                    <span id="val-service" class="text-coral-600">+0.03%</span>
+                  </div>
+                  <input id="slider-service" type="range" min="-0.05" max="0.15" step="0.01" value="0.03" class="w-full" oninput="updateSimulation()">
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
-                  基準 +2.58%
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-700">年底交通機票與娛樂旺季</span>
+                    <span id="val-season" class="text-coral-600">+0.04%</span>
+                  </div>
+                  <input id="slider-season" type="range" min="-0.04" max="0.14" step="0.01" value="0.04" class="w-full" oninput="updateSimulation()">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span class="text-slate-700">能源與蔬果供給變動</span>
+                    <span id="val-supply" class="text-emerald-600">-0.02%</span>
+                  </div>
+                  <input id="slider-supply" type="range" min="-0.15" max="0.10" step="0.01" value="-0.02" class="w-full" oninput="updateSimulation()">
+                </div>
+              </div>
+            </div>
+
+            <!-- 模擬輸出結果 -->
+            <div class="mt-6 p-4 rounded-2xl bg-navy-900 text-white flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-400">模擬 12 月 CPI 年增率</div>
+                <div id="sim-badge" class="text-xs font-bold text-emerald-400 mt-0.5">基準預測區間（2.55%~2.62%）</div>
+              </div>
+              <div id="sim-result" class="text-3xl font-black text-emerald-400">2.58%</div>
+            </div>
+          </div>
+
+          <!-- 右側：圖表 5 歷史走勢銜接 12 月預測與區間 (7欄) -->
+          <div class="lg:col-span-7 report-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div>
+                  <h3 class="text-base sm:text-lg font-bold text-navy-900">圖表 5｜CPI 歷史軌跡與 12 月預測模擬區間</h3>
+                  <p class="text-xs text-slate-500">虛線與陰影區間隨左側滑桿即時連動，呈現 12 月可能落點</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-navy-900 text-xs font-bold">
+                  11月實績 2.53% → 12月預測 <span id="chart-sim-label" class="text-emerald-600">2.58%</span>
                 </span>
               </div>
-              <div class="relative w-full h-64">
+              <div class="relative w-full h-72 sm:h-80">
                 <canvas id="chartForecast"></canvas>
               </div>
             </div>
-
-            <!-- 互動情境敏感度模擬器（上台報告亮點） -->
-            <div class="report-card rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-slate-50 to-orange-50/30 border-coral-200">
-              <div class="flex items-center justify-between mb-3">
-                <div class="flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-lg bg-coral-500 text-white flex items-center justify-center text-xs">
-                    <i class="fa-solid fa-sliders"></i>
-                  </span>
-                  <h4 class="text-sm sm:text-base font-black text-navy-900">現場互動：12月 CPI 情境敏感度模擬器</h4>
-                </div>
-                <button onclick="resetSimulator()" class="text-xs font-bold text-coral-600 hover:underline cursor-pointer">
-                  重設基準值
-                </button>
-              </div>
-              <p class="text-xs text-slate-500 mb-4">拖動下方滑桿，即時觀察「外食漲價力道」與「匯率/油價變數」如何影響 12 月 CPI 預測值：</p>
-
-              <div class="space-y-4">
-                <!-- 滑桿 1：外食與服務類漲幅 -->
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-navy-900">變數 A：12月外食費與服務類年增動能</span>
-                    <span id="slider-food-label" class="text-coral-600">基準預估 (+3.30%)</span>
-                  </div>
-                  <input id="slider-food" type="range" min="-0.06" max="0.08" step="0.01" value="0" oninput="updateSimulation()" class="w-full" />
-                  <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
-                    <span>漲勢趨緩 (3.0%)</span>
-                    <span>基準 (3.3%)</span>
-                    <span>年底大漲價 (3.6%)</span>
-                  </div>
-                </div>
-
-                <!-- 滑桿 2：匯率貶值與國際油價衝擊 -->
-                <div>
-                  <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-navy-900">變數 B：台幣匯率貶值與國際油價波動</span>
-                    <span id="slider-fx-label" class="text-emerald-700">溫和抵銷 (油價回落/台幣32.9)</span>
-                  </div>
-                  <input id="slider-fx" type="range" min="-0.06" max="0.08" step="0.01" value="0" oninput="updateSimulation()" class="w-full" />
-                  <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
-                    <span>油價大跌/台幣升值</span>
-                    <span>基準情境</span>
-                    <span>油價反彈/台幣貶破33.2</span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-600">模擬 12 月 CPI 預測結果：</span>
-                <div class="flex items-center gap-2">
-                  <span id="sim-result-badge" class="px-3 py-1 rounded-lg bg-navy-900 text-emerald-400 font-black text-base">2.58%</span>
-                  <span id="sim-status-text" class="text-xs font-semibold text-slate-500">（符合基準預期）</span>
-                </div>
-              </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <span><strong>主要預測依據：</strong>① 11月實績墊高起點（2.53%） ② 外食與機票旺季動能 ③ 上游 PPI/進口物價傳導</span>
+              <span class="text-slate-400">2027年1月公布12月正式值</span>
             </div>
           </div>
-
-          <!-- 右側：依循模型給出的三大數據支撐理由 (6欄) -->
-          <div class="lg:col-span-6 flex flex-col justify-between gap-4">
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-black flex items-center justify-center">1</span>
-                <h3 class="text-base font-black text-navy-900">外食費與服務類「價格僵固性」延續（對應 Step 1）</h3>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed mb-3">
-                根據主計總處官員說法，近期餐飲商家陸續反映營運成本調高售價，外食費已連續 6 個月年增逾 3%（11月達 3.16%），且官方明確評估<strong>「12月外食費漲幅恐高於11月」</strong>。由於外食與房租在 CPI 權重高且具向下僵固性，為 12 月 CPI 提供最穩固的上升支撐。
-              </p>
-              <div class="flex flex-wrap gap-2 text-xs">
-                <span class="px-2.5 py-1 rounded-md bg-coral-50 text-coral-700 font-semibold">外食連6月破3%</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">主計總處預警12月續揚</span>
-              </div>
-            </div>
-
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-7 h-7 rounded-lg bg-coral-500 text-white text-xs font-black flex items-center justify-center">2</span>
-                <h3 class="text-base font-black text-navy-900">上游物價飆升與匯率貶值遞延轉嫁（對應 Step 2）</h3>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed mb-3">
-                11月生產者物價指數（PPI）年增 <strong>20.14%</strong>、進口物價指數年增高達 <strong>31.42%</strong>，加上新台幣匯率在 11 月貶值逾 2% 後，12 月持續在 <strong>32.9～33.0 元</strong>偏弱整理。進口原物料、科技零組件與食品原料成本將在 12 月進一步向終端零售價格傳導。
-              </p>
-              <div class="flex flex-wrap gap-2 text-xs">
-                <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 font-semibold">PPI 年增 +20.14%</span>
-                <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-800 font-semibold">進口物價 +31.42%</span>
-              </div>
-            </div>
-
-            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
-              <div class="flex items-center gap-2.5 mb-2">
-                <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-black flex items-center justify-center">3</span>
-                <h3 class="text-base font-black text-navy-900">年末節慶旺季需求 vs 油價回落緩衝（對應 Step 3）</h3>
-              </div>
-              <p class="text-sm text-slate-600 leading-relaxed mb-3">
-                12月適逢耶誕節、公司尾牙聚餐與跨年旅遊旺季，餐飲、旅館住宿與航空票價易漲難跌；不過，<strong>11月國際油價有所回落</strong>，使 12 月國內油料費跌幅擴大，適度抵銷了部分服務類漲幅，因此模型推估 12 月 CPI 將呈現「溫和墊高至 2.58%」，而非失控急升。
-              </p>
-              <div class="flex flex-wrap gap-2 text-xs">
-                <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 font-semibold">油價回落提供緩衝</span>
-                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-semibold">耶誕跨年旺季支撐</span>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- 頁尾註記 -->
-  <footer class="bg-navy-950 text-slate-400 py-8 text-xs border-t border-slate-800 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div>
-        <strong class="text-white">台灣消費者物價指數 (CPI) 深度解析與下期預測</strong>｜經濟指標期末專題簡報
-      </div>
-      <div class="text-slate-500">
-        數據參考：行政院主計總處（2026年12月8日發布之11月物價變動概況）
-      </div>
-    </div>
-  </footer>
-
-  <!-- JavaScript 互動邏輯與 Chart.js 圖表繪製 -->
   <script>
     // ==========================================
-    // 1. 全域狀態管理：簡報模式 vs 完整報告模式
+    // 1. 簡報模式與章節導覽邏輯
     // ==========================================
     let isSlideMode = false;
     let currentSlide = 0;
     const totalSlides = 6;
-    let forecastChartInstance = null;
 
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('mode-toast');
-      const toastText = document.getElementById('toast-text');
-      toastText.textContent = message;
+      const text = document.getElementById('toast-text');
+      text.textContent = msg;
       toast.classList.remove('hidden');
       clearTimeout(window.toastTimer);
       window.toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2600);
+      }, 2400);
     }
 
-    function togglePresentationMode() {
-      isSlideMode = !isSlideMode;
-      const body = document.body;
-      const modeLabel = document.getElementById('mode-label');
-      const modeIcon = document.getElementById('mode-icon');
-      const slideControls = document.getElementById('slide-controls');
-
-      if (isSlideMode) {
-        body.classList.add('slide-mode');
-        modeLabel.textContent = '返回報告模式';
-        modeIcon.className = 'fa-solid fa-file-lines';
-        slideControls.classList.remove('hidden');
-        updateSlideView();
-        showToast('已進入簡報投影片模式（可使用鍵盤 ← → 鍵翻頁）');
-      } else {
-        body.classList.remove('slide-mode');
-        modeLabel.textContent = '切換簡報模式';
-        modeIcon.className = 'fa-solid fa-display';
-        slideControls.classList.add('hidden');
-        document.querySelectorAll('.slide-section').forEach(sec => sec.classList.remove('active-slide'));
-        updateScrollProgress();
-        showToast('已切換回一頁式完整報告模式');
-      }
-    }
-
-    function updateSlideView() {
-      const sections = document.querySelectorAll('.slide-section');
-      sections.forEach((sec, idx) => {
-        if (idx === currentSlide) {
-          sec.classList.add('active-slide');
-          sec.scrollTop = 0;
-        } else {
-          sec.classList.remove('active-slide');
-        }
-      });
-
-      document.getElementById('current-slide-num').textContent = currentSlide + 1;
-      const pct = ((currentSlide + 1) / totalSlides) * 100;
+    function updateProgress(index) {
+      const pct = ((index + 1) / totalSlides) * 100;
       document.getElementById('progress-bar').style.width = `${pct}%`;
+      document.getElementById('current-slide-num').textContent = index + 1;
 
-      // 高亮導覽列按鈕
-      document.querySelectorAll('.nav-pill').forEach(btn => {
-        const slideIdx = parseInt(btn.getAttribute('data-slide'), 10);
-        if (slideIdx === currentSlide) {
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-slide'));
+        if (s === index) {
           btn.classList.add('bg-coral-500', 'text-white');
-          btn.classList.remove('text-slate-300');
+          btn.classList.remove('text-slate-300', 'hover:bg-slate-800');
         } else {
           btn.classList.remove('bg-coral-500', 'text-white');
-          btn.classList.add('text-slate-300');
+          btn.classList.add('text-slate-300', 'hover:bg-slate-800');
         }
       });
     }
 
     function navigateTo(index) {
       currentSlide = Math.max(0, Math.min(totalSlides - 1, index));
+      updateProgress(currentSlide);
+
       if (isSlideMode) {
-        updateSlideView();
+        document.querySelectorAll('.slide-section').forEach((sec, idx) => {
+          sec.classList.toggle('active-slide', idx === currentSlide);
+          if (idx === currentSlide) sec.scrollTop = 0;
+        });
       } else {
         const target = document.getElementById(`section-${currentSlide}`);
         if (target) {
-          const yOffset = -64;
-          const y = target.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: 'smooth' });
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+      }
+    }
+
+    function togglePresentationMode() {
+      isSlideMode = !isSlideMode;
+      document.body.classList.toggle('slide-mode', isSlideMode);
+      document.getElementById('slide-controls').classList.toggle('hidden', !isSlideMode);
+
+      const icon = document.getElementById('mode-icon');
+      const label = document.getElementById('mode-label');
+
+      if (isSlideMode) {
+        icon.className = 'fa-solid fa-scroll';
+        label.textContent = '返回滾動模式';
+        navigateTo(currentSlide);
+        showToast('已切換至簡報模式（可使用 ← → 鍵翻頁）');
+      } else {
+        icon.className = 'fa-solid fa-display';
+        label.textContent = '切換簡報模式';
+        document.querySelectorAll('.slide-section').forEach((sec) => sec.classList.remove('active-slide'));
+        const el = document.getElementById(`section-${currentSlide}`);
+        if (el) el.scrollIntoView({ behavior: 'auto' });
+        showToast('已切換至完整滾動閱讀模式');
       }
     }
 
     function nextSlide() {
-      if (currentSlide < totalSlides - 1) {
-        currentSlide++;
-        updateSlideView();
-      } else {
-        showToast('已經是最後一頁簡報囉！');
-      }
+      navigateTo((currentSlide + 1) % totalSlides);
     }
 
     function prevSlide() {
-      if (currentSlide > 0) {
-        currentSlide--;
-        updateSlideView();
-      }
+      navigateTo((currentSlide - 1 + totalSlides) % totalSlides);
     }
 
-    // 鍵盤左右鍵支援
     document.addEventListener('keydown', (e) => {
       if (!isSlideMode) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+        e.preventDefault();
         nextSlide();
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
         prevSlide();
       }
     });
 
-    // 長卷軸模式下的進度條更新
-    function updateScrollProgress() {
+    window.addEventListener('scroll', () => {
       if (isSlideMode) return;
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrolled = docHeight > 0 ? Math.min(100, Math.max(10, (scrollTop / docHeight) * 100)) : 100;
-      document.getElementById('progress-bar').style.width = `${scrolled}%`;
-    }
-    window.addEventListener('scroll', updateScrollProgress);
-
-    // ==========================================
-    // 2. Chart.js 互動圖表初始化
-    // ==========================================
-    window.addEventListener('DOMContentLoaded', () => {
-      Chart.defaults.font.family = "'Inter', 'Noto Sans TC', sans-serif";
-      Chart.defaults.color = '#475569';
-
-      // ------------------------------------------
-      // 圖表 1：2026年5月–11月 CPI 與核心 CPI 走勢折線圖
-      // ------------------------------------------
-      const ctxTrend = document.getElementById('chartTrend').getContext('2d');
-      new Chart(ctxTrend, {
-        type: 'line',
-        data: {
-          labels: ['2026/05', '2026/06', '2026/07', '2026/08', '2026/09', '2026/10', '2026/11'],
-          datasets: [
-            {
-              label: '總 CPI 年增率 (%)',
-              data: [2.12, 2.18, 2.24, 2.29, 2.31, 2.35, 2.53],
-              borderColor: '#F97316',
-              backgroundColor: 'rgba(249, 115, 22, 0.12)',
-              borderWidth: 3.5,
-              pointBackgroundColor: '#F97316',
-              pointBorderColor: '#FFFFFF',
-              pointBorderWidth: 2,
-              pointRadius: 5,
-              pointHoverRadius: 7,
-              fill: true,
-              tension: 0.3
-            },
-            {
-              label: '核心 CPI 年增率 (%)',
-              data: [1.95, 2.02, 2.08, 2.15, 2.20, 2.24, 2.31],
-              borderColor: '#0F172A',
-              backgroundColor: 'transparent',
-              borderWidth: 2.5,
-              borderDash: [5, 4],
-              pointBackgroundColor: '#0F172A',
-              pointBorderColor: '#FFFFFF',
-              pointBorderWidth: 2,
-              pointRadius: 4,
-              tension: 0.3
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: {
-            mode: 'index',
-            intersect: false,
-          },
-          plugins: {
-            legend: {
-              position: 'top',
-              labels: { usePointStyle: true, boxWidth: 8, font: { weight: 'bold' } }
-            },
-            tooltip: {
-              backgroundColor: '#0F172A',
-              padding: 12,
-              callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
-              }
-            },
-            annotation: {
-              annotations: {
-                inflationTarget: {
-                  type: 'line',
-                  yMin: 2.0,
-                  yMax: 2.0,
-                  borderColor: '#EF4444',
-                  borderWidth: 2,
-                  borderDash: [6, 6],
-                  label: {
-                    display: true,
-                    content: '2.0% 通膨警戒線 (連續7個月超標)',
-                    position: 'start',
-                    backgroundColor: 'rgba(239, 68, 68, 0.9)',
-                    color: '#FFFFFF',
-                    font: { size: 11, weight: 'bold' },
-                    padding: 4
-                  }
-                }
-              }
-            }
-          },
-          scales: {
-            y: {
-              min: 1.7,
-              max: 2.8,
-              ticks: {
-                callback: (val) => val.toFixed(1) + '%'
-              },
-              grid: { color: '#F1F5F9' }
-            },
-            x: {
-              grid: { display: false }
-            }
-          }
+      const scrollPos = window.scrollY + 140;
+      for (let i = totalSlides - 1; i >= 0; i--) {
+        const sec = document.getElementById(`section-${i}`);
+        if (sec && sec.offsetTop <= scrollPos) {
+          currentSlide = i;
+          updateProgress(i);
+          break;
         }
-      });
-
-      // ------------------------------------------
-      // 圖表 2：11月重點項目與上游物價橫向長條圖
-      // ------------------------------------------
-      const ctxCat = document.getElementById('chartCategories').getContext('2d');
-      new Chart(ctxCat, {
-        type: 'bar',
-        data: {
-          labels: [
-            '進口物價指數 (上游)',
-            '生產者物價 PPI (上游)',
-            '交通及通訊類 (機票飆漲)',
-            '教養娛樂類 (3C/記憶體)',
-            '外食費 (連6月破3%)',
-            '11月總 CPI 年增率',
-            '11月核心 CPI 年增率'
-          ],
-          datasets: [{
-            label: '年增率 (%)',
-            data: [31.42, 20.14, 4.68, 3.22, 3.16, 2.53, 2.31],
-            backgroundColor: [
-              '#64748B',
-              '#94A3B8',
-              '#F97316',
-              '#FB923C',
-              '#F59E0B',
-              '#0F172A',
-              '#10B981'
-            ],
-            borderRadius: 6,
-            barThickness: 20
-          }]
-        },
-        options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0F172A',
-              callbacks: {
-                label: (ctx) => `年增率: +${ctx.parsed.x.toFixed(2)}%`
-              }
-            }
-          },
-          scales: {
-            x: {
-              beginAtZero: true,
-              max: 36,
-              ticks: { callback: (val) => val + '%' },
-              grid: { color: '#F1F5F9' }
-            },
-            y: {
-              grid: { display: false },
-              ticks: { font: { size: 11, weight: '600' } }
-            }
-          }
-        }
-      });
-
-      // ------------------------------------------
-      // 圖表 3：11月市場預期 vs 實際公布落差圖
-      // ------------------------------------------
-      const ctxSurprise = document.getElementById('chartSurprise').getContext('2d');
-      new Chart(ctxSurprise, {
-        type: 'bar',
-        data: {
-          labels: ['10月實際值', '11月市場預期下緣', '11月市場預期上緣', '11月實際公布值'],
-          datasets: [{
-            label: 'CPI 年增率 (%)',
-            data: [2.35, 2.30, 2.35, 2.53],
-            backgroundColor: ['#94A3B8', '#CBD5E1', '#CBD5E1', '#F97316'],
-            borderRadius: 8,
-            barThickness: 38
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false },
-            tooltip: {
-              backgroundColor: '#0F172A',
-              callbacks: {
-                label: (ctx) => `數值: ${ctx.parsed.y.toFixed(2)}%`
-              }
-            },
-            annotation: {
-              annotations: {
-                gapNote: {
-                  type: 'label',
-                  xValue: 3,
-                  yValue: 2.63,
-                  backgroundColor: '#FEF2F2',
-                  borderColor: '#EF4444',
-                  borderWidth: 1,
-                  borderRadius: 6,
-                  color: '#DC2626',
-                  content: ['高出預期 +0.18%~0.23%'],
-                  font: { size: 11, weight: 'bold' },
-                  padding: 5
-                }
-              }
-            }
-          },
-          scales: {
-            y: {
-              min: 2.0,
-              max: 2.75,
-              ticks: { callback: (val) => val.toFixed(2) + '%' },
-              grid: { color: '#F1F5F9' }
-            },
-            x: {
-              grid: { display: false },
-              ticks: { font: { size: 11, weight: '600' } }
-            }
-          }
-        }
-      });
-
-      // ------------------------------------------
-      // 圖表 4：2026年12月 CPI 預測區間圖
-      // ------------------------------------------
-      const ctxForecast = document.getElementById('chartForecast').getContext('2d');
-      forecastChartInstance = new Chart(ctxForecast, {
-        type: 'line',
-        data: {
-          labels: ['2026/08', '2026/09', '2026/10', '2026/11 (實際)', '2026/12 (預測)'],
-          datasets: [
-            {
-              label: '悲觀上緣情境 (2.62%)',
-              data: [null, null, null, 2.53, 2.62],
-              borderColor: 'rgba(249, 115, 22, 0.45)',
-              borderDash: [4, 4],
-              borderWidth: 2,
-              pointRadius: 3,
-              fill: false
-            },
-            {
-              label: '基準預測走勢 (12月: 2.58%)',
-              data: [2.29, 2.31, 2.35, 2.53, 2.58],
-              borderColor: '#10B981',
-              backgroundColor: 'rgba(16, 185, 129, 0.14)',
-              borderWidth: 3.5,
-              pointBackgroundColor: ['#0F172A', '#0F172A', '#0F172A', '#F97316', '#10B981'],
-              pointRadius: [4, 4, 4, 6, 7],
-              fill: true,
-              tension: 0.25
-            },
-            {
-              label: '樂觀下緣情境 (2.55%)',
-              data: [null, null, null, 2.53, 2.55],
-              borderColor: 'rgba(16, 185, 129, 0.45)',
-              borderDash: [4, 4],
-              borderWidth: 2,
-              pointRadius: 3,
-              fill: '-2'
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'top',
-              labels: { usePointStyle: true, boxWidth: 8, font: { size: 11, weight: 'bold' } }
-            },
-            tooltip: {
-              backgroundColor: '#0F172A',
-              callbacks: {
-                label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y.toFixed(2)}%`
-              }
-            }
-          },
-          scales: {
-            y: {
-              min: 2.15,
-              max: 2.72,
-              ticks: { callback: (val) => val.toFixed(2) + '%' },
-              grid: { color: '#F1F5F9' }
-            },
-            x: {
-              grid: { display: false }
-            }
-          }
-        }
-      });
+      }
     });
 
     // ==========================================
-    // 3. 12月 CPI 情境敏感度模擬器邏輯
+    // 2. Chart.js 互動圖表初始化與切換
     // ==========================================
-    function updateSimulation() {
-      const baseForecast = 2.58;
-      const foodDelta = parseFloat(document.getElementById('slider-food').value);
-      const fxDelta = parseFloat(document.getElementById('slider-fx').value);
+    const months = ['2026/05', '2026/06', '2026/07', '2026/08', '2026/09', '2026/10', '2026/11'];
+    const cpiYoy = [2.05, 2.12, 2.24, 2.41, 2.28, 2.35, 2.53];
+    const coreYoy = [1.88, 1.94, 2.02, 2.15, 2.18, 2.22, 2.31];
+    const cpiMom = [0.12, 0.18, 0.21, 0.25, -0.08, 0.14, 0.26];
+    const coreMom = [0.09, 0.14, 0.15, 0.19, 0.11, 0.12, 0.18];
 
-      const simulatedVal = +(baseForecast + foodDelta + fxDelta).toFixed(2);
-      const lowerBound = +(simulatedVal - 0.03).toFixed(2);
-      const upperBound = +(simulatedVal + 0.04).toFixed(2);
+    const chartTrend = new Chart(document.getElementById('chartTrend'), {
+      type: 'line',
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: 'CPI 年增率 (%)',
+            data: cpiYoy,
+            borderColor: '#F97316',
+            backgroundColor: 'rgba(249, 115, 22, 0.12)',
+            borderWidth: 3,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            tension: 0.3,
+            fill: true
+          },
+          {
+            label: '核心 CPI 年增率 (%)',
+            data: coreYoy,
+            borderColor: '#0F172A',
+            backgroundColor: 'transparent',
+            borderWidth: 2.5,
+            borderDash: [5, 5],
+            pointRadius: 4,
+            pointHoverRadius: 6,
+            tension: 0.3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { position: 'top', labels: { usePointStyle: true, font: { weight: 'bold' } } },
+          annotation: {
+            annotations: {
+              alertLine: {
+                type: 'line',
+                yMin: 2.0,
+                yMax: 2.0,
+                borderColor: '#EF4444',
+                borderWidth: 1.5,
+                borderDash: [4, 4],
+                label: {
+                  display: true,
+                  content: '2% 通膨警戒線',
+                  position: 'end',
+                  backgroundColor: '#EF4444',
+                  color: '#fff',
+                  font: { size: 10, weight: 'bold' }
+                }
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            ticks: { callback: (v) => v.toFixed(1) + '%' },
+            grid: { color: '#F1F5F9' }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
 
-      // 更新滑桿文字說明
-      const foodRate = +(3.30 + foodDelta * 5).toFixed(2);
-      document.getElementById('slider-food-label').textContent =
-        foodDelta === 0 ? `基準預估 (+${foodRate}%)` :
-        foodDelta > 0 ? `漲幅擴大 (+${foodRate}%)` : `漲勢趨緩 (+${foodRate}%)`;
+    function switchTrendMode(mode) {
+      const btnYoy = document.getElementById('btn-show-yoy');
+      const btnMom = document.getElementById('btn-show-mom');
 
-      document.getElementById('slider-fx-label').textContent =
-        fxDelta === 0 ? '溫和抵銷 (油價回落/台幣32.9)' :
-        fxDelta > 0 ? '成本惡化 (油價反彈/台幣貶破33)' : '成本舒緩 (油價續跌/台幣回升)';
-
-      // 更新模擬數值顯示
-      document.getElementById('sim-result-badge').textContent = `${simulatedVal.toFixed(2)}%`;
-      document.getElementById('hero-forecast-display').textContent = `${simulatedVal.toFixed(2)}%`;
-      document.getElementById('hero-range-display').textContent = `動態模擬區間：${lowerBound.toFixed(2)}% ~ ${upperBound.toFixed(2)}%`;
-
-      const statusText = document.getElementById('sim-status-text');
-      if (simulatedVal > 2.62) {
-        statusText.textContent = '（通膨升溫壓力顯著，央行升息機率大增）';
-        statusText.className = 'text-xs font-bold text-coral-600';
-      } else if (simulatedVal < 2.54) {
-        statusText.textContent = '（通膨壓力較預期溫和，接近11月水準）';
-        statusText.className = 'text-xs font-bold text-emerald-600';
+      if (mode === 'yoy') {
+        btnYoy.className = 'px-2.5 py-1 rounded-lg bg-coral-500 text-white text-xs font-bold cursor-pointer';
+        btnMom.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold cursor-pointer';
+        chartTrend.data.datasets[0].label = 'CPI 年增率 (%)';
+        chartTrend.data.datasets[0].data = cpiYoy;
+        chartTrend.data.datasets[1].label = '核心 CPI 年增率 (%)';
+        chartTrend.data.datasets[1].data = coreYoy;
+        chartTrend.options.plugins.annotation.annotations.alertLine.display = true;
       } else {
-        statusText.textContent = '（落於基準預測區間，緩步墊高格局）';
-        statusText.className = 'text-xs font-semibold text-slate-500';
+        btnMom.className = 'px-2.5 py-1 rounded-lg bg-coral-500 text-white text-xs font-bold cursor-pointer';
+        btnYoy.className = 'px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold cursor-pointer';
+        chartTrend.data.datasets[0].label = 'CPI 月增率 (%)';
+        chartTrend.data.datasets[0].data = cpiMom;
+        chartTrend.data.datasets[1].label = '核心 CPI 月增率 (%)';
+        chartTrend.data.datasets[1].data = coreMom;
+        chartTrend.options.plugins.annotation.annotations.alertLine.display = false;
       }
-
-      // 同步更新圖表 4 的 12 月數據點
-      if (forecastChartInstance) {
-        forecastChartInstance.data.datasets[0].data[4] = upperBound;
-        forecastChartInstance.data.datasets[1].data[4] = simulatedVal;
-        forecastChartInstance.data.datasets[1].label = `動態預測走勢 (12月: ${simulatedVal.toFixed(2)}%)`;
-        forecastChartInstance.data.datasets[2].data[4] = lowerBound;
-        forecastChartInstance.update('none');
-      }
+      chartTrend.update();
     }
 
-    function resetSimulator() {
-      document.getElementById('slider-food').value = 0;
-      document.getElementById('slider-fx').value = 0;
+    // 圖表 2：消費類 vs 上游指標
+    const consumerLabels = ['交通及通訊類', '教養娛樂類', '外食費', 'CPI 總指數', '核心 CPI'];
+    const consumerData = [4.68, 3.22, 3.16, 2.53, 2.31];
+    const upstreamLabels = ['進口物價年增', '生產者物價 (PPI)', '11月 CPI 實績', '10月市場預期'];
+    const upstreamData = [31.42, 20.14, 2.53, 2.33];
+
+    const chartCategories = new Chart(document.getElementById('chartCategories'), {
+      type: 'bar',
+      data: {
+        labels: consumerLabels,
+        datasets: [{
+          label: '11月年增率 (%)',
+          data: consumerData,
+          backgroundColor: ['#F97316', '#FB923C', '#F59E0B', '#0F172A', '#475569'],
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: {
+            ticks: { callback: (v) => v + '%' },
+            grid: { color: '#F1F5F9' }
+          },
+          y: { grid: { display: false } }
+        }
+      }
+    });
+
+    function switchCategoryMode(mode) {
+      const b1 = document.getElementById('btn-cat-consumer');
+      const b2 = document.getElementById('btn-cat-upstream');
+      if (mode === 'consumer') {
+        b1.className = 'px-2 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold cursor-pointer';
+        b2.className = 'px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold cursor-pointer';
+        chartCategories.data.labels = consumerLabels;
+        chartCategories.data.datasets[0].data = consumerData;
+        chartCategories.data.datasets[0].backgroundColor = ['#F97316', '#FB923C', '#F59E0B', '#0F172A', '#475569'];
+      } else {
+        b2.className = 'px-2 py-1 rounded-lg bg-navy-900 text-white text-xs font-bold cursor-pointer';
+        b1.className = 'px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold cursor-pointer';
+        chartCategories.data.labels = upstreamLabels;
+        chartCategories.data.datasets[0].data = upstreamData;
+        chartCategories.data.datasets[0].backgroundColor = ['#EF4444', '#F97316', '#0F172A', '#94A3B8'];
+      }
+      chartCategories.update();
+    }
+
+    // 圖表 3：市場預期 vs 實際公布
+    new Chart(document.getElementById('chartSurprise'), {
+      type: 'bar',
+      data: {
+        labels: ['市場預期下緣', '市場預期均值', '10月實際值', '11月實際公布'],
+        datasets: [{
+          label: 'CPI 年增率 (%)',
+          data: [2.30, 2.33, 2.35, 2.53],
+          backgroundColor: ['#CBD5E1', '#94A3B8', '#64748B', '#F97316'],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            min: 2.0,
+            max: 2.7,
+            ticks: { callback: (v) => v.toFixed(2) + '%' },
+            grid: { color: '#F1F5F9' }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 圖表 4：12月預測邊際貢獻拆解
+    new Chart(document.getElementById('chartDrivers'), {
+      type: 'bar',
+      data: {
+        labels: ['外食與服務黏著', '交通機票與旅遊旺季', '上游成本／匯率傳導', '油價與蔬果供給調節'],
+        datasets: [{
+          label: '對 12 月年增率邊際影響 (百分點)',
+          data: [0.03, 0.04, 0.00, -0.02],
+          backgroundColor: (ctx) => {
+            const v = ctx.raw;
+            if (v > 0) return '#F97316';
+            if (v < 0) return '#10B981';
+            return '#64748B';
+          },
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          y: {
+            ticks: { callback: (v) => (v > 0 ? '+' : '') + v.toFixed(2) + '%' },
+            grid: { color: '#F1F5F9' }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    // 圖表 5 & 互動模擬器
+    const forecastLabels = ['2026/08', '2026/09', '2026/10', '2026/11 (實績)', '2026/12 (預測)'];
+    const actualSeries = [2.41, 2.28, 2.35, 2.53, null];
+    const forecastSeries = [null, null, null, 2.53, 2.58];
+    const upperBand = [null, null, null, 2.53, 2.62];
+    const lowerBand = [null, null, null, 2.53, 2.55];
+
+    const chartForecast = new Chart(document.getElementById('chartForecast'), {
+      type: 'line',
+      data: {
+        labels: forecastLabels,
+        datasets: [
+          {
+            label: '歷史實際 CPI (%)',
+            data: actualSeries,
+            borderColor: '#0F172A',
+            backgroundColor: '#0F172A',
+            borderWidth: 3,
+            pointRadius: 5,
+            tension: 0.25
+          },
+          {
+            label: '12月預測點值 (%)',
+            data: forecastSeries,
+            borderColor: '#10B981',
+            backgroundColor: '#10B981',
+            borderWidth: 3,
+            borderDash: [6, 4],
+            pointRadius: 7,
+            tension: 0.25
+          },
+          {
+            label: '預測上緣 (%)',
+            data: upperBand,
+            borderColor: 'rgba(16, 185, 129, 0.35)',
+            borderDash: [2, 3],
+            pointRadius: 0,
+            fill: '+1',
+            backgroundColor: 'rgba(16, 185, 129, 0.14)'
+          },
+          {
+            label: '預測下緣 (%)',
+            data: lowerBand,
+            borderColor: 'rgba(16, 185, 129, 0.35)',
+            borderDash: [2, 3],
+            pointRadius: 0,
+            fill: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              filter: (item) => !item.text.includes('緣')
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 2.15,
+            max: 2.85,
+            ticks: { callback: (v) => v.toFixed(2) + '%' },
+            grid: { color: '#F1F5F9' }
+          },
+          x: { grid: { display: false } }
+        }
+      }
+    });
+
+    function fmtDelta(num) {
+      return (num >= 0 ? '+' : '') + num.toFixed(2) + '%';
+    }
+
+    function updateSimulation() {
+      const s = parseFloat(document.getElementById('slider-service').value);
+      const t = parseFloat(document.getElementById('slider-season').value);
+      const u = parseFloat(document.getElementById('slider-supply').value);
+
+      document.getElementById('val-service').textContent = fmtDelta(s);
+      document.getElementById('val-season').textContent = fmtDelta(t);
+      document.getElementById('val-supply').textContent = fmtDelta(u);
+
+      const baseNov = 2.53;
+      const predicted = Number((baseNov + s + t + u).toFixed(2));
+      const lowEdge = Number((predicted - 0.03).toFixed(2));
+      const highEdge = Number((predicted + 0.04).toFixed(2));
+
+      const simEl = document.getElementById('sim-result');
+      const badgeEl = document.getElementById('sim-badge');
+      const heroEl = document.getElementById('hero-forecast-val');
+      const chartLabelEl = document.getElementById('chart-sim-label');
+
+      simEl.textContent = predicted.toFixed(2) + '%';
+      heroEl.textContent = predicted.toFixed(2) + '%';
+      chartLabelEl.textContent = predicted.toFixed(2) + '%';
+      badgeEl.textContent = `模擬區間：${lowEdge.toFixed(2)}% ～ ${highEdge.toFixed(2)}%`;
+
+      if (predicted >= 2.65) {
+        simEl.className = 'text-3xl font-black text-coral-500';
+        badgeEl.className = 'text-xs font-bold text-coral-400 mt-0.5';
+      } else if (predicted <= 2.48) {
+        simEl.className = 'text-3xl font-black text-sky-400';
+        badgeEl.className = 'text-xs font-bold text-sky-300 mt-0.5';
+      } else {
+        simEl.className = 'text-3xl font-black text-emerald-400';
+        badgeEl.className = 'text-xs font-bold text-emerald-400 mt-0.5';
+      }
+
+      chartForecast.data.datasets[1].data = [null, null, null, baseNov, predicted];
+      chartForecast.data.datasets[2].data = [null, null, null, baseNov, highEdge];
+      chartForecast.data.datasets[3].data = [null, null, null, baseNov, lowEdge];
+      chartForecast.update();
+    }
+
+    function applyScenario(type) {
+      const sEl = document.getElementById('slider-service');
+      const tEl = document.getElementById('slider-season');
+      const uEl = document.getElementById('slider-supply');
+
+      if (type === 'low') {
+        sEl.value = 0.01;
+        tEl.value = 0.01;
+        uEl.value = -0.10;
+      } else if (type === 'high') {
+        sEl.value = 0.07;
+        tEl.value = 0.08;
+        uEl.value = 0.04;
+      } else {
+        sEl.value = 0.03;
+        tEl.value = 0.04;
+        uEl.value = -0.02;
+      }
       updateSimulation();
-      showToast('已重設為基準預測情境（2.58%）');
+    }
+
+    function resetSimulation() {
+      applyScenario('base');
     }
   </script>
 </body>
